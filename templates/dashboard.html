@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Site Safety Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>👷 Manila Site Dashboard</h1>
+        
+        <div class="weather-box">
+            <p>Current Temperature: <b>{{ weather.temperature }}°C</b></p>
+            <p>Wind Speed: <b>{{ weather.windspeed }} km/h</b></p>
+        </div>
+
+        <h2>Safety Recommendations</h2>
+        
+        <div class="safety-box {{ safety.color }}">
+            <p>🏗️ Crane Operations: {{ safety.crane_lift }}</p>
+            <p>🚛 Concrete Pouring: {{ safety.concrete_pour }}</p>
+        </div>
+
+        <br>
+        <p><i>Last Updated: Just now</i></p>
+        <a href="/">Refresh Data</a>
+    </div>
+</body>
+</html>
